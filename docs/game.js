@@ -3,7 +3,7 @@
   // 🔧 EDIT THIS LINE ONCE WHEN YOU GET YOUR wss:// SERVER URL
   // (e.g., 'wss://your-tunnel-name.trycloudflare.com')
   // =========================================================
-  const DEFAULT_REMOTE_SERVER_URL = '';
+  const DEFAULT_REMOTE_SERVER_URL = 'https://pull-invest-intelligence-shannon.trycloudflare.com ';
 
   const MOVE_EMOJI = {
     rock: '🪨',
