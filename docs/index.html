@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rock Paper Scissors! 🎉</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="sky-deco" aria-hidden="true">
+    <span class="cloud c1">☁️</span>
+    <span class="cloud c2">⭐</span>
+    <span class="cloud c3">☁️</span>
+    <span class="cloud c4">🌈</span>
+  </div>
+
+  <div class="app">
+    <!-- TOP BAR -->
+    <header class="topbar">
+      <div class="brand" id="btn-home" title="Go Home">
+        <span class="brand-emoji">✊✋✌️</span>
+        <span class="brand-text">RPS Party!</span>
+      </div>
+
+      <div class="top-actions">
+        <button class="chip chip-profile" id="btn-profile" title="Change your name">
+          <span id="profile-label">Set Name</span>
+        </button>
+        <button class="chip chip-icon" id="btn-sound" title="Sound On/Off">🔊</button>
+        <button class="chip chip-icon" id="btn-server-settings" title="Server Settings">⚙️</button>
+      </div>
+    </header>
+
+    <!-- CONNECTION STATUS BANNER -->
+    <div class="conn-banner hidden" id="conn-banner">
+      <span id="conn-banner-text">😴 Server is taking a quick nap... reconnecting!</span>
+    </div>
+
+    <!-- TOAST / ALERT NOTIFICATIONS (longer TTL) -->
+    <div class="toast-stack" id="toast-stack"></div>
+
+    <!-- INCOMING FRIEND INVITE BANNER -->
+    <div class="invite-banner hidden" id="invite-banner">
+      <div class="invite-info">
+        <div class="invite-title" id="invite-title">💌 Maya invited you to play!</div>
+        <div class="invite-sub" id="invite-sub">Room starts when you tap Accept!</div>
+      </div>
+      <div class="invite-actions">
+        <button class="btn btn-green btn-sm" id="btn-invite-accept">Accept! 🎉</button>
+        <button class="btn btn-soft btn-sm" id="btn-invite-decline">Later</button>
+      </div>
+      <div class="invite-timer-bar"><div class="invite-timer-fill" id="invite-timer-fill"></div></div>
+    </div>
+
+    <!-- ========= SCREEN: HOME ========= -->
+    <main class="screen active" id="screen-home">
+      <section class="hero-card">
+        <h1 class="hero-title">Rock, Paper, Scissors!</h1>
+        <p class="hero-sub">Pick your favorite move before the 5-second timer runs out! ⏱️</p>
+
+        <div class="id-strip">
+          <div class="id-pill">
+            <span class="id-label">Your Friend Code</span>
+            <span class="id-code" id="my-serial-display">----</span>
+          </div>
+          <div class="id-pill status-pill">
+            <span class="dot offline" id="status-dot"></span>
+            <span id="status-text">Connecting...</span>
+          </div>
+        </div>
+
+        <div class="home-buttons">
+          <button class="btn btn-big btn-blue" id="btn-vs-cpu">
+            <span class="big-emoji">🤖</span>
+            <span>Play vs Computer</span>
+          </button>
+
+          <button class="btn btn-big btn-pink" id="btn-open-add">
+            <span class="big-emoji">➕</span>
+            <span>Invite a Friend</span>
+          </button>
+
+          <button class="btn btn-big btn-yellow" id="btn-create-room">
+            <span class="big-emoji">🏠</span>
+            <span>Create Room</span>
+          </button>
+
+          <button class="btn btn-big btn-green" id="btn-open-join">
+            <span class="big-emoji">🔑</span>
+            <span>Join Room Code</span>
+          </button>
+        </div>
+      </section>
+    </main>
+
+    <!-- ========= SCREEN: VS COMPUTER ========= -->
+    <section class="screen" id="screen-cpu">
+      <div class="game-card">
+        <div class="room-header">
+          <button class="btn btn-soft btn-sm" id="btn-cpu-back">⬅ Home</button>
+          <div class="room-badge">🤖 VS Robo-Bot</div>
+          <div class="score-mini" id="cpu-score-pill">⭐ 0 - 0</div>
+        </div>
+
+        <div class="arena-grid two-col">
+          <div class="seat occupied active-you">
+            <div class="seat-name" id="cpu-you-name">You</div>
+            <div class="seat-move" id="cpu-you-move">❓</div>
+            <div class="seat-stars">⭐ <span id="cpu-you-score">0</span></div>
+          </div>
+          <div class="seat occupied">
+            <div class="seat-name">Robo-Bot 🤖</div>
+            <div class="seat-move" id="cpu-bot-move">❓</div>
+            <div class="seat-stars">⭐ <span id="cpu-bot-score">0</span></div>
+          </div>
+        </div>
+
+        <div class="phase-box">
+          <div class="phase-headline" id="cpu-headline">Ready to play?</div>
+          <div class="phase-sub" id="cpu-sub">Tap Start Round to begin!</div>
+          <div class="timer-track hidden" id="cpu-timer-track">
+            <div class="timer-fill" id="cpu-timer-fill"></div>
+          </div>
+          <div class="countdown-num hidden" id="cpu-countdown-num">5</div>
+        </div>
+
+        <div class="rps-picker hidden" id="cpu-picker">
+          <button class="rps-btn rps-rock" data-cpu-choice="rock">
+            <span class="rps-emoji">🪨</span>
+            <span>Rock</span>
+          </button>
+          <button class="rps-btn rps-paper" data-cpu-choice="paper">
+            <span class="rps-emoji">📄</span>
+            <span>Paper</span>
+          </button>
+          <button class="rps-btn rps-scissors" data-cpu-choice="scissors">
+            <span class="rps-emoji">✂️</span>
+            <span>Scissors</span>
+          </button>
+        </div>
+
+        <div class="action-row">
+          <button class="btn btn-green btn-lg" id="btn-cpu-start">Play Round! 🚀</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========= SCREEN: MULTIPLAYER ROOM ========= -->
+    <section class="screen" id="screen-room">
+      <div class="game-card">
+        <div class="room-header">
+          <button class="btn btn-soft btn-sm" id="btn-room-leave">⬅ Leave</button>
+          <button class="room-code-pill" id="btn-copy-code" title="Tap to copy room code">
+            Room: <strong id="room-code-text">----</strong> 📋
+          </button>
+          <button class="btn btn-pink btn-sm hidden" id="btn-room-add">➕ Invite</button>
+        </div>
+
+        <div class="room-meta">
+          <span id="room-count-text">1/4 Players</span>
+          <span id="room-round-text">Round 0</span>
+        </div>
+
+        <div class="arena-grid" id="room-seats"></div>
+
+        <div class="phase-box">
+          <div class="phase-headline" id="room-headline">Waiting for players...</div>
+          <div class="phase-sub" id="room-sub">Share the room code or tap Invite!</div>
+          <div class="timer-track hidden" id="room-timer-track">
+            <div class="timer-fill" id="room-timer-fill"></div>
+          </div>
+          <div class="countdown-num hidden" id="room-countdown-num">5</div>
+        </div>
+
+        <div class="rps-picker hidden" id="room-picker">
+          <button class="rps-btn rps-rock" data-choice="rock">
+            <span class="rps-emoji">🪨</span>
+            <span>Rock</span>
+          </button>
+          <button class="rps-btn rps-paper" data-choice="paper">
+            <span class="rps-emoji">📄</span>
+            <span>Paper</span>
+          </button>
+          <button class="rps-btn rps-scissors" data-choice="scissors">
+            <span class="rps-emoji">✂️</span>
+            <span>Scissors</span>
+          </button>
+        </div>
+
+        <div class="action-row" id="room-controls">
+          <button class="btn btn-green btn-lg hidden" id="btn-room-start">Start Round! 🚀</button>
+          <div class="waiting-pill hidden" id="room-wait-leader">Waiting for leader 👑 to start...</div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ========= MODAL: NAME / PROFILE ========= -->
+  <div class="modal-backdrop hidden" id="modal-name">
+    <div class="modal">
+      <button class="modal-close" data-close="modal-name">✖</button>
+      <h2>What’s your name? 😊</h2>
+      <p>Friends will see your fun name instead of your code!</p>
+      <input type="text" id="input-name" maxlength="16" placeholder="e.g. Maya, Leo, Tiger" autocomplete="off" />
+      <div class="modal-note">Your Friend Code: <strong id="modal-serial-preview">----</strong></div>
+      <button class="btn btn-green btn-lg full" id="btn-save-name">Save Name! ⭐</button>
+    </div>
+  </div>
+
+  <!-- ========= MODAL: ADD / INVITE FRIEND ========= -->
+  <div class="modal-backdrop hidden" id="modal-add">
+    <div class="modal">
+      <button class="modal-close" data-close="modal-add">✖</button>
+      <h2>➕ Invite a Friend</h2>
+      <p>Type your friend’s Friend Code (like <strong>0005</strong>):</p>
+      <input type="text" id="input-friend-serial" maxlength="8" inputmode="numeric" placeholder="0005" autocomplete="off" />
+      <div class="modal-note">Your own code to share: <strong id="modal-my-code">----</strong></div>
+      <button class="btn btn-pink btn-lg full" id="btn-send-invite">Send Invite! 💌</button>
+    </div>
+  </div>
+
+  <!-- ========= MODAL: JOIN ROOM CODE ========= -->
+  <div class="modal-backdrop hidden" id="modal-join">
+    <div class="modal">
+      <button class="modal-close" data-close="modal-join">✖</button>
+      <h2>🔑 Join a Room</h2>
+      <p>Enter the 4-letter room code:</p>
+      <input type="text" id="input-room-code" maxlength="6" placeholder="K7P2" class="upper" autocomplete="off" />
+      <button class="btn btn-green btn-lg full" id="btn-join-room">Join Room! 🎉</button>
+    </div>
+  </div>
+
+  <!-- ========= MODAL: SERVER SETTINGS ========= -->
+  <div class="modal-backdrop hidden" id="modal-server">
+    <div class="modal">
+      <button class="modal-close" data-close="modal-server">✖</button>
+      <h2>⚙️ Server Address</h2>
+      <p>Paste your WebSocket server URL (use <code>wss://</code> on GitHub Pages, or <code>ws://localhost:8080</code> locally):</p>
+      <input type="text" id="input-server-url" placeholder="ws://localhost:8080" autocomplete="off" />
+      <div class="modal-actions-row">
+        <button class="btn btn-green btn-lg" id="btn-save-server">Connect!</button>
+        <button class="btn btn-soft btn-lg" id="btn-reset-server">Default</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- CONFETTI LAYER -->
+  <div class="confetti-layer" id="confetti-layer" aria-hidden="true"></div>
+
+  <script src="game.js"></script>
+</body>
+</html>
